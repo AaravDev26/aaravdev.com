@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Travel | Aarav Dev">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="/" class="nav-brand">Aarav Dev</a>
+    <div class="nav-links">
+      <a href="/#about" class="nav-link">About Me</a>
+      <a href="/#projects" class="nav-link">Projects</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark or light mode" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main style="min-height: 85vh; display: flex; align-items: center; justify-content: center; padding: 6rem 1.5rem 3rem; text-align: center;">
+    <div style="max-width: 520px;">
+      <p style="font-size: 3rem; margin: 0 0 1rem;" role="img" aria-label="Construction">🚧</p>
+      <h1 class="section-title" style="margin-bottom: 0.75rem;">Travel Photos</h1>
+      <div class="section-rule" style="margin: 0 auto 1.5rem;"></div>
+      <p style="color: var(--muted, #a1a1aa); line-height: 1.65; margin: 0 0 2rem;">
+        This page is currently under construction. Check back soon for photos!
+      </p>
+      <a href="/#about" class="btn-primary">← Back to Home</a>
+    </div>
+  </main>
+
+  <script is:inline>
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    document.documentElement.dataset.theme = savedTheme;
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("theme", next);
+      });
+    }
+  </script>
+</Layout>
